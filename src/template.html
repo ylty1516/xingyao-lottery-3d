@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星耀年会 3D — 企业级大屏3D抽奖系统 | 轻舟效率工坊</title>
+  <meta name="description" content="星耀年会 3D 是专为企业年会打造的 4K 60fps 3D 大屏抽奖软件，支持红金/星河/黑金三大主题、Excel 名单导入导出、防重复抽奖、弃奖补抽与全离线运行。" />
+  <!-- INLINE_CSS_PLACEHOLDER -->
+</head>
+<body data-theme="red-gold">
+  <!-- 3D 全屏画布舞台 -->
+  <div id="stage-wrap">
+    <canvas id="lottery-canvas"></canvas>
+  </div>
+
+  <!-- 顶层礼炮烟花与 3D 彩带庆祝画布（不遮挡点击，绽放于中奖大屏前景） -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- 顶部盛典抬头与悬浮工具栏 -->
+  <header class="top-bar">
+    <div id="btn-brand-quick" class="brand-corner" title="点击自定义企业名称与 Logo">
+      <div class="brand-logo-box" id="brand-logo-box">
+        <svg class="brand-logo-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z" />
+        </svg>
+      </div>
+      <div class="brand-meta">
+        <div class="brand-company" id="display-company">轻舟科技集团</div>
+        <div class="brand-edition-tag" id="display-edition-tag">星耀年会 3D</div>
+      </div>
+    </div>
+
+    <div class="hero-header">
+      <h1 class="hero-title" id="display-title">2026-2027 璀璨之夜 · 年度盛典</h1>
+      <div class="hero-subtitle-row">
+        <span class="hero-ornament"></span>
+        <p class="hero-subtitle" id="display-subtitle">星耀同行 · 共赴新程</p>
+        <span class="hero-ornament"></span>
+      </div>
+    </div>
+
+    <nav class="toolbar-corner" aria-label="快捷控制">
+      <button type="button" class="hud-btn" id="btn-toggle-lang" title="Switch Language (EN / 中文)">
+        <span>🌐</span><span id="label-lang-switch">EN</span>
+      </button>
+      <button type="button" class="hud-btn" id="btn-cycle-theme" title="切换主题皮肤（红金/星河/黑金）">
+        <span>🎨</span><span id="label-theme-name">红金盛典</span>
+      </button>
+      <button type="button" class="hud-btn" id="btn-cycle-layout" title="切换 3D 阵型（球体/螺旋/星河）">
+        <span>✦</span><span id="label-layout-name">3D 球体</span>
+      </button>
+      <button type="button" class="hud-btn hud-icon-btn" id="btn-toggle-sound" title="开关现场合成音效 (M)" aria-label="开关现场合成音效">
+        <span id="icon-sound">🔊</span>
+      </button>
+      <button type="button" class="hud-btn hud-icon-btn" id="btn-fullscreen" title="进入/退出大屏全屏 (F11 / F)" aria-label="全屏模式">
+        <span>⛶</span>
+      </button>
+      <button type="button" class="hud-btn" id="btn-open-winners" title="查看与导出中奖名单">
+        <span>🏆</span><span id="label-btn-winners">名单</span><span class="badge-count" id="badge-winner-count">0</span>
+      </button>
+      <button type="button" class="hud-btn" id="btn-open-settings" title="导入名单、奖项与品牌配置">
+        <span>⚙</span><span id="label-btn-settings">设置</span>
+      </button>
+      <button type="button" class="hud-btn hud-btn-pro hidden" id="btn-open-upgrade" title="解锁无人数上限与无水印专业版">
+        <span>👑</span><span id="label-btn-upgrade">解锁专业版</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- 底部居中盛典指挥台 -->
+  <section class="bottom-dock-wrap" aria-label="抽奖主控台">
+    <div class="stage-status-banner">
+      <div class="prize-live-pill">
+        <span class="prize-live-name" id="live-prize-name">幸运奖</span>
+        <span class="prize-live-gift" id="live-prize-gift">新春定制高定礼盒 / 现金红包 ¥288</span>
+        <span class="prize-live-quota" id="live-prize-quota">剩余 20 / 20</span>
+      </div>
+    </div>
+
+    <div class="dock-bar">
+      <div class="dock-select-group">
+        <button type="button" class="dock-arrow" id="btn-prev-prize" title="上一个奖项">‹</button>
+        <select class="dock-select" id="select-current-prize" aria-label="选择当前奖项"></select>
+        <button type="button" class="dock-arrow" id="btn-next-prize" title="下一个奖项">›</button>
+      </div>
+
+      <div class="batch-pills" id="batch-pills" aria-label="单次抽取人数">
+        <span class="batch-label" id="label-batch-draw">本轮抽</span>
+        <button type="button" class="batch-pill" data-batch="1">1</button>
+        <button type="button" class="batch-pill" data-batch="3">3</button>
+        <button type="button" class="batch-pill" data-batch="5">5</button>
+        <button type="button" class="batch-pill" data-batch="10">10</button>
+        <button type="button" class="batch-pill" data-batch="20">20</button>
+      </div>
+
+      <button type="button" class="btn-draw-main" id="btn-draw-main">
+        <span id="draw-btn-label">开始抽奖</span>
+        <span class="kbd-hint">Space</span>
+      </button>
+
+      <button type="button" class="btn-bonus-quick" id="btn-quick-bonus" title="老板现场临时加码">
+        + 临时加奖
+      </button>
+    </div>
+  </section>
+
+  <!-- 左下角奖池实时状态 -->
+  <aside class="pool-corner">
+    <div class="pool-pill" id="pool-status-pill">
+      <span id="label-pool-prefix">待抽奖池</span>
+      <strong id="display-pool-count">100</strong>
+      <span>/ <span id="display-total-count">100</span> <span id="label-pool-unit">人</span></span>
+    </div>
+    <div class="pool-pill pool-cap-alert hidden" id="pool-cap-alert" title="点击激活专业版解锁全员名单">
+      <span id="pool-cap-alert-text">👑 体验版上限 30 人（已导入 <span id="display-raw-count">100</span> 人）· 点击解锁</span>
+    </div>
+  </aside>
+
+  <!-- 右下角体验版轻度水印（专业版/激活后完全隐藏） -->
+  <div class="demo-watermark hidden" id="demo-watermark" title="点击升级专业离线版去除水印与人数限制">
+    <span class="demo-watermark-long" id="watermark-text">星耀年会 3D · 在线体验版（≤30人）</span>
+    <strong style="color: var(--accent);" id="watermark-action">去水印 ↗</strong>
+  </div>
+
+  <!-- 中奖璀璨揭晓聚光灯大屏 -->
+  <div class="winner-overlay hidden" id="winner-overlay" role="dialog" aria-modal="true" aria-label="中奖结果揭晓">
+    <div class="winner-stage">
+      <div class="winner-crest" id="winner-stage-crest">✦ CONGRATULATIONS · 第 1 轮开奖 ✦</div>
+      <h2 class="winner-headline" id="winner-stage-title">恭喜中奖 · 特等奖</h2>
+      <p class="winner-gift-line" id="winner-stage-gift">华为 Mate XT 非凡大师 / 万元梦想基金</p>
+      <div class="winner-cards-grid" id="winner-cards-grid"></div>
+      <div class="winner-actions">
+        <button type="button" class="btn btn-primary" id="btn-winner-continue">继续下一轮 (Space)</button>
+        <button type="button" class="btn" id="btn-winner-redraw">补抽 1 人</button>
+        <button type="button" class="btn" id="btn-winner-export-xlsx">导出 Excel</button>
+        <button type="button" class="btn" id="btn-winner-close">返回 3D 舞台 (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 企业配置中心（名单 / 奖项 / 中奖记录 / 品牌主题 / 授权） -->
+  <div class="modal-backdrop hidden" id="settings-modal" role="dialog" aria-modal="true" aria-label="系统配置中心">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-title" id="settings-modal-title">星耀年会 3D · 企业大屏配置中心</div>
+        <button type="button" class="modal-close" id="btn-close-settings" aria-label="关闭">×</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="roster" id="tab-btn-roster">👥 人员名单</button>
+        <button type="button" class="tab-btn" data-tab="prizes" id="tab-btn-prizes">🎁 奖项配置</button>
+        <button type="button" class="tab-btn" data-tab="winners" id="tab-btn-winners">🏆 中奖记录与导出</button>
+        <button type="button" class="tab-btn" data-tab="brand" id="tab-btn-brand">🎨 品牌与视听</button>
+        <button type="button" class="tab-btn" data-tab="license" id="tab-btn-license">👑 专业版授权</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab 1: 人员名单 -->
+        <div class="tab-pane active" data-pane="roster">
+          <div class="dropzone" id="roster-dropzone">
+            <input type="file" id="roster-file-input" accept=".xlsx,.csv,.txt" class="hidden" />
+            <div class="dropzone-title" id="drop-roster-title">📂 点击选择或拖拽员工名单文件到此处</div>
+            <div class="dropzone-sub" id="drop-roster-sub">支持标准 Excel (.xlsx)、CSV (.csv，自动兼容 UTF-8 / GBK)、TXT 文本（姓名 / 部门 / 工号）· 100% 本地解析不上传</div>
+          </div>
+
+          <div class="form-field" style="margin-bottom: 12px;">
+            <label class="form-label" id="label-roster-paste" for="roster-paste-input">或直接粘贴名单（每行一人，支持直接从 Excel / 微信 / 钉钉复制，自动去重）</label>
+            <textarea class="form-textarea" id="roster-paste-input" placeholder="示例：&#10;林知行,研发中心,QZ-001&#10;陈思远,产品设计部,QZ-002&#10;苏晚晴&#9;市场增长部&#9;QZ-003"></textarea>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" id="btn-import-paste">导入粘贴名单</button>
+            <button type="button" class="btn" id="btn-load-sample-100">⚡ 加载 100 人内置示例</button>
+            <button type="button" class="btn" id="btn-download-template">📥 下载 Excel 导入模板</button>
+            <input type="text" class="form-input" id="roster-search" placeholder="搜索姓名/部门/工号..." style="max-width: 210px; height: 38px; margin-left: auto;" />
+          </div>
+
+          <div class="info-banner" id="roster-summary-banner">当前共导入 100 人，可参与抽奖 100 人。</div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 60px;" id="th-roster-idx">序号</th>
+                  <th id="th-roster-name">姓名</th>
+                  <th id="th-roster-dept">部门</th>
+                  <th id="th-roster-emp">工号/编号</th>
+                  <th style="width: 110px;" id="th-roster-status">状态</th>
+                </tr>
+              </thead>
+              <tbody id="roster-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: 奖项配置 -->
+        <div class="tab-pane" data-pane="prizes">
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" id="btn-add-prize">+ 新增奖项</button>
+            <button type="button" class="btn" id="btn-reset-prizes">恢复默认 5 档奖项</button>
+            <span id="prizes-hint-text" style="font-size: 12.5px; color: var(--text-muted); margin-left: auto;">修改后自动实时保存，刷新页面不丢失</span>
+          </div>
+          <div class="data-table-wrap" style="max-height: 410px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 130px;" id="th-prize-name">奖项名称</th>
+                  <th id="th-prize-gift">奖品说明</th>
+                  <th style="width: 95px;" id="th-prize-quota">总名额</th>
+                  <th style="width: 95px;" id="th-prize-batch">单次抽</th>
+                  <th style="width: 105px;" id="th-prize-progress">已中/剩余</th>
+                  <th style="width: 120px;" id="th-prize-actions">操作</th>
+                </tr>
+              </thead>
+              <tbody id="prizes-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: 中奖记录与导出 -->
+        <div class="tab-pane" data-pane="winners">
+          <div class="action-row">
+            <button type="button" class="btn btn-primary" id="btn-export-xlsx">📊 一键导出 Excel (.xlsx)</button>
+            <button type="button" class="btn" id="btn-export-csv">📄 导出 CSV (.csv)</button>
+            <button type="button" class="btn" id="btn-copy-winners">📋 复制中奖喜报</button>
+            <select class="dock-select" id="filter-winner-prize" style="height: 38px; margin-left: auto;">
+              <option value="">全部奖项</option>
+            </select>
+            <button type="button" class="btn btn-danger" id="btn-reset-winners">重置中奖记录</button>
+          </div>
+
+          <div class="info-banner" id="winners-summary-banner">当前共产生 0 条有效中奖记录（所有记录自动实时保存在本地浏览器中）。</div>
+
+          <div class="data-table-wrap" style="max-height: 370px;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 56px;" id="th-win-round">轮次</th>
+                  <th id="th-win-prize">奖项</th>
+                  <th id="th-win-name">姓名</th>
+                  <th id="th-win-dept">部门</th>
+                  <th id="th-win-emp">工号</th>
+                  <th id="th-win-at">中奖时间</th>
+                  <th style="width: 120px;" id="th-win-status">状态 / 补抽</th>
+                </tr>
+              </thead>
+              <tbody id="winners-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4: 品牌与视听 -->
+        <div class="tab-pane" data-pane="brand">
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="form-label" id="label-company-name" for="input-company-name">企业 / 组织名称</label>
+              <input type="text" class="form-input" id="input-company-name" placeholder="例如：轻舟科技集团" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" id="label-event-subtitle" for="input-event-subtitle">年会副标题</label>
+              <input type="text" class="form-input" id="input-event-subtitle" placeholder="例如：星耀同行 · 共赴新程" />
+            </div>
+            <div class="form-field full">
+              <label class="form-label" id="label-event-title" for="input-event-title">大屏主标题</label>
+              <input type="text" class="form-input" id="input-event-title" placeholder="例如：2026-2027 璀璨之夜 · 年度盛典" />
+            </div>
+          </div>
+
+          <div class="dropzone" id="logo-dropzone" style="padding: 16px;">
+            <input type="file" id="logo-file-input" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" />
+            <div class="dropzone-title" id="drop-logo-title">🖼 点击上传或拖拽企业 Logo（PNG / SVG / JPG，透明底效果最佳）</div>
+            <div class="dropzone-sub" id="logo-status-text">当前使用默认星耀徽标</div>
+          </div>
+          <div class="action-row">
+            <button type="button" class="btn btn-sm" id="btn-clear-logo">恢复默认星耀徽标</button>
+          </div>
+
+          <div class="form-label" id="label-theme-section" style="margin-bottom: 8px;">视觉主题皮肤（4K 大屏推荐）</div>
+          <div class="theme-cards" id="theme-cards">
+            <button type="button" class="theme-card active" data-theme-pick="red-gold">
+              <div class="theme-swatch" style="background: linear-gradient(135deg, #5c0a15 0%, #9b1b26 55%, #f5c35b 100%);"></div>
+              <div class="theme-card-name" data-theme-name="red-gold">红金盛典</div>
+              <div class="theme-card-desc" data-theme-desc="red-gold">国潮盛世红金，喜庆大气</div>
+            </button>
+            <button type="button" class="theme-card" data-theme-pick="cyber-star">
+              <div class="theme-swatch" style="background: linear-gradient(135deg, #061433 0%, #10326e 55%, #5ce1ff 100%);"></div>
+              <div class="theme-card-name" data-theme-name="cyber-star">星河璀璨</div>
+              <div class="theme-card-desc" data-theme-desc="cyber-star">深空蓝金星云，科技未来</div>
+            </button>
+            <button type="button" class="theme-card" data-theme-pick="black-gold">
+              <div class="theme-swatch" style="background: linear-gradient(135deg, #09090b 0%, #241e16 55%, #e6c27a 100%);"></div>
+              <div class="theme-card-name" data-theme-name="black-gold">黑金奢华</div>
+              <div class="theme-card-desc" data-theme-desc="black-gold">尊享曜黑香槟金，高端峰会</div>
+            </button>
+          </div>
+
+          <div class="form-grid" style="margin-bottom: 12px;">
+            <div class="form-field">
+              <label class="form-label" id="label-layout-section">3D 阵型形态</label>
+              <div class="action-row" style="margin-bottom: 0;">
+                <button type="button" class="btn btn-sm" data-layout-pick="sphere">3D 球体</button>
+                <button type="button" class="btn btn-sm" data-layout-pick="helix">时空螺旋</button>
+                <button type="button" class="btn btn-sm" data-layout-pick="galaxy">星河漩涡</button>
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label" id="label-sound-volume" for="input-sound-volume">现场合成音效音量</label>
+              <div class="action-row" style="margin-bottom: 0;">
+                <input type="range" id="input-sound-volume" min="0" max="100" value="72" style="flex: 1;" />
+                <button type="button" class="btn btn-sm" id="btn-test-fanfare">🎵 试听开奖音效</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row" style="margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.1);">
+            <button type="button" class="btn btn-sm" id="btn-export-backup">💾 导出整库备份 (.json)</button>
+            <button type="button" class="btn btn-sm" id="btn-import-backup">📂 恢复备份 (.json)</button>
+            <input type="file" id="backup-file-input" accept=".json" class="hidden" />
+            <button type="button" class="btn btn-sm btn-danger" id="btn-reset-all" style="margin-left: auto;">恢复出厂默认配置</button>
+          </div>
+        </div>
+
+        <!-- Tab 5: 专业版授权 -->
+        <div class="tab-pane" data-pane="license">
+          <div class="info-banner" id="license-status-banner">当前版本：在线免费体验版（支持最多 30 人抽奖，右下角含轻度角标）。</div>
+
+          <div class="compare-grid">
+            <div class="plan-box">
+              <div class="plan-title" id="plan-free-title">免费在线体验版</div>
+              <ul class="plan-list" id="plan-free-list">
+                <li>✓ 完整 3D 球体 / 螺旋 / 星河特效</li>
+                <li>✓ 三大主题与实时音效体验</li>
+                <li>✓ Excel / CSV 导入导出全流程测试</li>
+                <li>• 参与人数上限：30 人</li>
+                <li>• 右下角含轻度体验版标识</li>
+              </ul>
+            </div>
+            <div class="plan-box pro">
+              <div class="plan-title" id="plan-pro-title">👑 专业离线版 / 授权激活</div>
+              <ul class="plan-list" id="plan-pro-list">
+                <li>✓ <strong>不限人数</strong>（千人/万人企业年会流畅 60fps）</li>
+                <li>✓ <strong>完全无水印</strong>，大屏纯净专属企业品牌</li>
+                <li>✓ <strong>100% 离线 Windows 独立版 .exe</strong>，活动断网也能稳如泰山</li>
+                <li>✓ 含永久企业商业活动使用授权</li>
+                <li>✓ Ed25519 本地离线验签，激活后断网永久有效</li>
+              </ul>
+            </div>
+          </div>
+
+          <div id="license-activate-box">
+            <div class="form-field" style="margin-bottom: 12px;">
+              <label class="form-label" id="label-license-key" for="input-license-key">输入专业版授权码（支持单品码 QZ-LOT-... 或全家桶码 QZ-ALL-...）</label>
+              <div class="action-row" style="margin-bottom: 4px;">
+                <input type="text" class="form-input" id="input-license-key" placeholder="粘贴 QZ-LOT-XXXXXXXX-..." style="flex: 1; font-family: Consolas, monospace;" />
+                <button type="button" class="btn btn-primary" id="btn-activate-key">立即离线激活</button>
+              </div>
+              <div id="license-feedback" style="font-size: 13px; min-height: 20px; color: var(--text-sub);"></div>
+            </div>
+
+            <div class="action-row" style="margin-top: 14px;">
+              <a class="btn btn-primary" id="link-buy-pro" href="https://qingzhou-tools.moyushe.workers.dev/buy?sku=LOT" target="_blank" rel="noopener noreferrer">
+                🛒 获取专业离线版 EXE / 授权码（全球自动发货）
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 临时加奖快捷弹窗 -->
+  <div class="modal-backdrop hidden" id="bonus-modal" role="dialog" aria-modal="true" aria-label="临时加奖">
+    <div class="modal-panel narrow">
+      <div class="modal-header">
+        <div class="modal-title" id="bonus-modal-title">✨ 现场临时加奖（即刻生效）</div>
+        <button type="button" class="modal-close" id="btn-close-bonus" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-field full">
+            <label class="form-label" id="label-bonus-name" for="bonus-name">加奖名称</label>
+            <input type="text" class="form-input" id="bonus-name" value="总裁惊喜加奖" />
+          </div>
+          <div class="form-field full">
+            <label class="form-label" id="label-bonus-gift" for="bonus-gift">奖品内容</label>
+            <input type="text" class="form-input" id="bonus-gift" value="现金大红包 ¥2,026" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" id="label-bonus-count" for="bonus-count">总名额</label>
+            <input type="number" class="form-input" id="bonus-count" min="1" max="500" value="5" />
+          </div>
+          <div class="form-field">
+            <label class="form-label" id="label-bonus-batch" for="bonus-batch">单次抽取人数</label>
+            <input type="number" class="form-input" id="bonus-batch" min="1" max="50" value="5" />
+          </div>
+        </div>
+        <div class="action-row" style="justify-content: flex-end; margin-bottom: 0;">
+          <button type="button" class="btn" id="btn-cancel-bonus">取消</button>
+          <button type="button" class="btn btn-primary" id="btn-confirm-bonus">添加并切换到该奖项</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示容器 -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- INLINE_SCRIPTS_PLACEHOLDER -->
+</body>
+</html>
