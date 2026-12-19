@@ -3,13 +3,13 @@
  * ------------------------------------------------------------------
  * 1. 优先调用 `window.QZ_VERIFY_KEY(rawKey, 'LOT')`（兼容外部注入或内置的 `qz-ed25519-verifier.js`）。
  * 2. 支持单品授权码 `QZ-LOT-...` 与全家桶授权码 `QZ-ALL-...`（全家桶全站共享激活状态）。
- * 3. 纯离线公钥验签，绝不含任何私钥；购买链接使用 `https://qingzhou-tools.moyushe.workers.dev/buy?sku=LOT` 占位符。
+ * 3. 纯离线公钥验签，绝不含任何私钥；购买链接使用 `https://jungal.live/buy?sku=LOT` 占位符。
  */
 (function (global) {
   'use strict';
 
   const EDITION = "oss"; // 'demo' | 'pro' | 'oss'
-  const STORE_URL = 'https://qingzhou-tools.moyushe.workers.dev/buy?sku=LOT';
+  const STORE_URL = 'https://jungal.live/buy?sku=LOT';
   const PRODUCT_CODE = 'LOT';
   const DEMO_LIMIT = 30;
   const STORAGE_KEY = 'qz_license_v1_LOT';

@@ -11,7 +11,7 @@
 
 ![StarAura 3D Raffle Banner](assets/cover-lottery-en.png)
 
-🌐 **Live Free Online Demo (Zero Login, 100% Local Browser)**: **[https://qingzhou-tools.moyushe.workers.dev/lottery/](https://qingzhou-tools.moyushe.workers.dev/lottery/)**
+🌐 **Live Free Online Demo (Zero Login, 100% Local Browser)**: **[https://jungal.live/lottery/](https://jungal.live/lottery/)**
 
 | 3D Big-Screen Stage (EN / 中文) | Winner Spotlight & Fireworks | Cyber Galaxy Vortex |
 | :---: | :---: | :---: |
@@ -44,7 +44,7 @@
 | **Zero-Console Native Windows Standalone Launcher (`.exe`)** | — | ✅ Double-click Ready (Fixed Port) |
 | **Distribution & Licensing / 授权与交付包** | MIT 协议（允许商用，不含离线 EXE 与独立商授书） | ✅ 完整离线交付包 + 企业商业授权书 + 使用说明书 |
 
-👉 **Get Pro Offline EXE / All-Access License Key (获取专业离线版 / 全球自动发货)**: [Visit Official Checkout](https://qingzhou-tools.moyushe.workers.dev/buy?sku=LOT)
+👉 **Get Pro Offline EXE / All-Access License Key (获取专业离线版 / 全球自动发货)**: [Visit Official Checkout](https://jungal.live/buy?sku=LOT)
 
 ---
 
@@ -76,10 +76,10 @@ Built by **QingZhou Studio / 轻舟效率工坊**.
 
 ## ⛵ QingZhou Studio Offline Productivity Suite / 轻舟效率工坊开源矩阵
 
-Explore all 3 privacy-first, zero-upload tools at **[https://qingzhou-tools.moyushe.workers.dev](https://qingzhou-tools.moyushe.workers.dev)** — or grab the **[All-Access 3-in-1 Offline Lifetime Bundle ($29)](https://qingzhou-tools.moyushe.workers.dev/buy?sku=ALL)** (includes all 3 Windows offline `.exe` editions + 1 universal Ed25519 Pro key).
+Explore all 3 privacy-first, zero-upload tools at **[https://jungal.live](https://jungal.live)** — or grab the **[All-Access 3-in-1 Offline Lifetime Bundle ($29)](https://jungal.live/buy?sku=ALL)** (includes all 3 Windows offline `.exe` editions + 1 universal Ed25519 Pro key).
 
 | Tool | What It Solves Locally | Free Online Demo | Open-Source Repo |
 | :--- | :--- | :---: | :---: |
-| 🎉 **StarAura 3D Raffle / 星耀年会 3D** *(this repo)* | Offline 60fps 3D Big-Screen Party & Event Lucky Draw (Excel Import/Export, Zero Wi-Fi) | [Live Demo](https://qingzhou-tools.moyushe.workers.dev/lottery/) | [GitHub](https://github.com/ylty1516/xingyao-lottery-3d) |
-| 🧾 **PiaoHuiTong / 票汇通** | 100% Local Chinese e-Invoice (PDF / OFD / XML) Batch Parser to Excel + Duplicate Check + A4 Print | [Live Demo](https://qingzhou-tools.moyushe.workers.dev/invoice/) | [GitHub](https://github.com/ylty1516/piaohuitong-invoice-excel) |
-| 🧰 **LocalBox Studio / 极速离线办公箱** | 100% Local Zero-Upload PDF (Merge/Split/Watermark/Compress) & Excel (Merge/Split/2-Table Diff) | [Live Demo](https://qingzhou-tools.moyushe.workers.dev/office/) | [GitHub](https://github.com/ylty1516/local-office-toolbox) |
+| 🎉 **StarAura 3D Raffle / 星耀年会 3D** *(this repo)* | Offline 60fps 3D Big-Screen Party & Event Lucky Draw (Excel Import/Export, Zero Wi-Fi) | [Live Demo](https://jungal.live/lottery/) | [GitHub](https://github.com/ylty1516/xingyao-lottery-3d) |
+| 🧾 **PiaoHuiTong / 票汇通** | 100% Local Chinese e-Invoice (PDF / OFD / XML) Batch Parser to Excel + Duplicate Check + A4 Print | [Live Demo](https://jungal.live/invoice/) | [GitHub](https://github.com/ylty1516/piaohuitong-invoice-excel) |
+| 🧰 **LocalBox Studio / 极速离线办公箱** | 100% Local Zero-Upload PDF (Merge/Split/Watermark/Compress) & Excel (Merge/Split/2-Table Diff) | [Live Demo](https://jungal.live/office/) | [GitHub](https://github.com/ylty1516/local-office-toolbox) |
