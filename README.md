@@ -1,17 +1,22 @@
 # StarAura 3D Raffle / 星耀年会 3D — Open-Source Lite Edition (MIT)
 
 > **4K 60fps 3D Particle Sphere Big-Screen Lucky Draw for Christmas Parties, New Year's Eve, & Company Galas**  
-> **高颜值纯本地 3D 粒子名片球年会大屏抽奖工具 · 1-Click EN/中文 · 零后端 · 零隐私上传 · 开箱即用**
+> **高颜值纯本地 3D 粒子名片球年会大屏抽奖工具 · 1-Click EN/中文 · 断网稳如泰山 · 零隐私上传 · 开箱即用**
 
-![License: MIT](https://img.shields.io/badge/License-MIT-gold.svg)
-![Zero CDN](https://img.shields.io/badge/Dependencies-Zero%20External%20CDN-brightgreen.svg)
-![Bilingual](https://img.shields.io/badge/UI-English%20%2F%20%E4%B8%AD%E6%96%87-blue.svg)
-![60FPS](https://img.shields.io/badge/Performance-60FPS%204K%20Canvas-red.svg)
-
+[![License: MIT](https://img.shields.io/badge/License-MIT-gold.svg)](LICENSE)
+[![Zero CDN](https://img.shields.io/badge/Dependencies-Zero%20External%20CDN-brightgreen.svg)](#key-features--核心特性-mit-open-source-lite)
+[![Bilingual](https://img.shields.io/badge/UI-English%20%2F%20%E4%B8%AD%E6%96%87-blue.svg)](#key-features--核心特性-mit-open-source-lite)
+[![60FPS](https://img.shields.io/badge/Performance-60FPS%204K%20Canvas-red.svg)](#key-features--核心特性-mit-open-source-lite)
+[![Live Demo](https://img.shields.io/badge/Try%20Free-jungal.live%2Flottery-10b981.svg)](https://jungal.live/lottery/?utm_source=github&utm_medium=readme_lot)
+[![Pro EXE](https://img.shields.io/badge/Pro%20EXE-%2414.99%20(%E2%89%88%C2%A5108%20Alipay)-f59e0b.svg)](https://jungal.live/buy?sku=LOT&lang=zh&utm_source=github&utm_medium=readme_lot)
 
 ![StarAura 3D Raffle Banner](assets/cover-lottery-en.png)
 
-🌐 **Live Free Online Demo (Zero Login, 100% Local Browser)**: **[https://jungal.live/lottery/](https://jungal.live/lottery/)**
+### 🚀 Live Demo & Pro Offline EXE / 免费试玩与专业版获取
+
+- 🌐 **Free Online Demo (Zero Login, 100% Local Browser / 免费大屏体验)**: **[中文大屏体验 →](https://jungal.live/lottery/?lang=zh&utm_source=github&utm_medium=readme_lot)** · **[English Demo →](https://jungal.live/lottery/?lang=en&utm_source=github&utm_medium=readme_lot)**
+- 👑 **Pro Offline Windows EXE ($14.99 ≈ ¥108 One-Time / 不限人数·无水印·全断网)**: **[Get Lifetime Pro (Alipay / Card / Apple Pay) →](https://jungal.live/buy?sku=LOT&lang=zh&utm_source=github&utm_medium=readme_lot)**  
+  > **Creem 官方收银台支持国内支付宝直接扫码（≈¥108 / $14.99 永久买断，亦支持 Visa / Mastercard / Apple Pay）· 付款后邮件收据 1 秒下载免安装 Windows EXE + 纯离线单文件 HTML + 永久激活码 · 14 天无忧退款。**
 
 | 3D Big-Screen Stage (EN / 中文) | Winner Spotlight & Fireworks | Cyber Galaxy Vortex |
 | :---: | :---: | :---: |
@@ -43,8 +48,9 @@
 | **Native Zero-CDN Excel (`.xlsx`) Import & Styled Winner Export** | CSV / TXT / Paste | ✅ Native `.xlsx` Codec |
 | **Zero-Console Native Windows Standalone Launcher (`.exe`)** | — | ✅ Double-click Ready (Fixed Port) |
 | **Distribution & Licensing / 授权与交付包** | MIT 协议（允许商用，不含离线 EXE 与独立商授书） | ✅ 完整离线交付包 + 企业商业授权书 + 使用说明书 |
+| **Pricing / 价格** | Free (MIT) | **$14.99（≈ ¥108）一次买断 · 永久离线** |
 
-👉 **Get Pro Offline EXE / All-Access License Key (获取专业离线版 / 全球自动发货)**: [Visit Official Checkout](https://jungal.live/buy?sku=LOT)
+> 👉 **Get Pro Offline EXE / License Key ($14.99 ≈ ¥108 One-Time · Alipay / Visa / Apple Pay · 1s Receipt Download)**: **[Visit Official Checkout →](https://jungal.live/buy?sku=LOT&lang=zh&utm_source=github&utm_medium=readme_lot)**
 
 ---
 
@@ -76,11 +82,17 @@ Built by **QingZhou Studio / 轻舟效率工坊**.
 
 ## ⛵ QingZhou Studio Offline Productivity Suite / 轻舟效率工坊开源矩阵
 
-Explore all 4 privacy-first, zero-upload tools at **[https://jungal.live](https://jungal.live)** — or grab the **[All-Access Offline Lifetime Bundle ($29 — includes CineShot Pro + all 3 utilities)](https://jungal.live/buy?sku=ALL)** (includes all 3 Windows offline `.exe` editions + 1 universal Ed25519 Pro key).
+### 🎬 Flagship Release: CineShot Studio — Screen Studio Alternative for Windows & Browser ($19 One-Time)
+
+Turn raw OBS / Windows screen recordings into silky 60fps spring-zoomed product demos locally in your browser — 1-click Motion Auto-Zoom, 3D perspective tilt, motion blur & synced 48kHz AAC hardware 4K MP4 export with zero cloud upload.
+
+[![CineShot Studio Preview](https://jungal.live/assets/cineshot-hero-preview.gif)](https://jungal.live/studio/?utm_source=github&utm_medium=readme_lot)
+
+👉 **[Launch Free CineShot Studio →](https://jungal.live/studio/?utm_source=github&utm_medium=readme_lot)** · **[GitHub Repo](https://github.com/ylty1516/cineshot-studio)** · **[All-Access 4-Tool Lifetime Bundle ($29 / ≈¥208 · Alipay & Card — All 4 Windows EXEs + Universal Pro Key) →](https://jungal.live/buy?sku=ALL&utm_source=github&utm_medium=readme_lot)**
 
 | Tool | What It Solves Locally | Free Online Demo | Open-Source Repo |
 | :--- | :--- | :---: | :---: |
-| 🎬 **CineShot Studio / 录屏工坊** *(Flagship)* | 100% Local Windows & Browser Screen Studio Alternative — Spring Auto-Zoom, OBS MP4 Motion Scan & 48kHz AAC WebCodecs MP4/GIF | [Live Studio](https://jungal.live/studio/) | [GitHub](https://github.com/ylty1516/cineshot-studio) |
-| 🎉 **StarAura 3D Raffle / 星耀年会 3D** *(this repo)* | Offline 60fps 3D Big-Screen Party & Event Lucky Draw (Excel Import/Export, Zero Wi-Fi) | [Live Demo](https://jungal.live/lottery/) | [GitHub](https://github.com/ylty1516/xingyao-lottery-3d) |
-| 🧾 **PiaoHuiTong / 票汇通** | 100% Local Chinese e-Invoice (PDF / OFD / XML) Batch Parser to Excel + Duplicate Check + A4 Print | [Live Demo](https://jungal.live/invoice/) | [GitHub](https://github.com/ylty1516/piaohuitong-invoice-excel) |
-| 🧰 **LocalBox Studio / 极速离线办公箱** | 100% Local Zero-Upload PDF (Merge/Split/Watermark/Compress) & Excel (Merge/Split/2-Table Diff) | [Live Demo](https://jungal.live/office/) | [GitHub](https://github.com/ylty1516/local-office-toolbox) |
+| 🎬 **CineShot Studio / 录屏工坊** *(Flagship)* | 100% Local Windows & Browser Screen Studio Alternative — Spring Auto-Zoom, OBS MP4 Motion Scan & 48kHz AAC WebCodecs MP4/GIF | [Live Studio](https://jungal.live/studio/?utm_source=github&utm_medium=readme_lot) | [GitHub](https://github.com/ylty1516/cineshot-studio) |
+| 🎉 **StarAura 3D Raffle / 星耀年会 3D** *(this repo)* | Offline 60fps 3D Big-Screen Party & Event Lucky Draw (Excel Import/Export, Zero Wi-Fi) | [Live Demo](https://jungal.live/lottery/?utm_source=github&utm_medium=readme_lot) | [GitHub](https://github.com/ylty1516/xingyao-lottery-3d) |
+| 🧾 **PiaoHuiTong / 票汇通** | 100% Local Chinese e-Invoice (PDF / OFD / XML) Batch Parser to Excel + Duplicate Check + A4 Print | [Live Demo](https://jungal.live/invoice/?utm_source=github&utm_medium=readme_lot) | [GitHub](https://github.com/ylty1516/piaohuitong-invoice-excel) |
+| 🧰 **LocalBox Studio / 极速离线办公箱** | 100% Local Zero-Upload PDF (Merge/Split/Watermark/Compress) & Excel (Merge/Split/2-Table Diff) | [Live Demo](https://jungal.live/office/?utm_source=github&utm_medium=readme_lot) | [GitHub](https://github.com/ylty1516/local-office-toolbox) |
